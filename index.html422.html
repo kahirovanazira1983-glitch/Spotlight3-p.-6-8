@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotlight 3 (Стр. 6–8) • 20 Интерактивных Игр</title>
+  <style>
+    :root {
+      --primary: #ff6b35;
+      --secondary: #00a8e8;
+      --accent: #ffd166;
+      --success: #06d6a0;
+      --danger: #ef476f;
+      --purple: #8338ec;
+      --text: #1d3557;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #e0f7fa 0%, #fff3e0 50%, #f3e5f5 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 50px;
+    }
+
+    header {
+      background: linear-gradient(90deg, #ff6b35, #ff9f1c, #00a8e8);
+      color: white;
+      padding: 14px 16px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      text-shadow: 1px 2px 4px rgba(0,0,0,0.25);
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      background: rgba(255,255,255,0.25);
+      padding: 6px 14px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+
+    .progress-wrap {
+      width: 190px;
+      height: 16px;
+      background: rgba(255,255,255,0.35);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid white;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #06d6a0;
+      transition: width 0.4s ease;
+    }
+
+    .btn-small {
+      background: white;
+      color: var(--text);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+      transition: transform 0.15s;
+    }
+
+    .btn-small:hover { transform: scale(1.05); }
+
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 12px 6px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .tab-btn {
+      background: white;
+      border: 3px solid var(--secondary);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 30px;
+      font-size: 0.98rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    }
+
+    .tab-btn.active {
+      background: var(--secondary);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 14px auto;
+      padding: 0 14px;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.3s ease; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .game-card {
+      background: white;
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      border-top: 6px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s;
+    }
+
+    .game-card:hover { transform: translateY(-3px); }
+    .game-card.completed { border-top-color: var(--success); background: #f2fff8; }
+
+    .game-tag {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.78rem;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      align-self: flex-start;
+    }
+
+    .game-card h3 { margin: 0 0 6px; font-size: 1.08rem; }
+    .game-card p { margin: 0 0 12px; font-size: 0.9rem; color: #4a5568; }
+
+    .play-btn {
+      background: linear-gradient(90deg, #ff6b35, #ff9f1c);
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 14px;
+      font-weight: bold;
+      font-size: 0.98rem;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .game-card.completed .play-btn {
+      background: linear-gradient(90deg, #06d6a0, #1b9aaa);
+    }
+
+    .active-game-box {
+      background: white;
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+      border: 4px solid var(--accent);
+    }
+
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 2px dashed #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .question-box {
+      background: #f8fafc;
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 16px;
+      border: 2px solid #e2e8f0;
+    }
+
+    .question-text {
+      font-size: 1.28rem;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .audio-btn {
+      background: var(--purple);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.92rem;
+      margin: 3px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: white;
+      border: 3px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .option-btn:hover { border-color: var(--secondary); background: #f0f9ff; }
+    .option-btn.correct { background: #06d6a0; color: white; border-color: #059669; }
+    .option-btn.wrong { background: #ef476f; color: white; border-color: #be123c; }
+
+    .input-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .text-input {
+      padding: 12px 16px;
+      font-size: 1.15rem;
+      border: 3px solid var(--secondary);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .cheat-section-title {
+      background: linear-gradient(90deg, #8338ec, #3a86ff);
+      color: white;
+      padding: 10px 16px;
+      border-radius: 14px;
+      margin: 18px 0 12px;
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 12px;
+    }
+
+    .cheat-card {
+      background: white;
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+      border-left: 6px solid var(--purple);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cheat-en { font-size: 1.1rem; font-weight: bold; color: #1e3a8a; }
+    .cheat-tr { font-size: 0.85rem; color: #64748b; }
+    .cheat-ru { font-size: 0.98rem; font-weight: 600; color: #0f766e; margin-top: 2px; }
+
+    .reward-panel {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .gift-box {
+      font-size: 4.5rem;
+      cursor: pointer;
+      display: inline-block;
+      margin: 10px 0;
+      user-select: none;
+      transition: transform 0.25s;
+    }
+
+    .gift-box:hover { transform: scale(1.1) rotate(4deg); }
+
+    .stickers-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .sticker {
+      background: #fffbeb;
+      border: 2px dashed #f59e0b;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 1rem;
+      font-weight: bold;
+    }
+
+    .certificate {
+      margin: 24px auto 0;
+      max-width: 700px;
+      background: linear-gradient(135deg, #fffdf5 0%, #fef3c7 100%);
+      border: 10px double #d97706;
+      border-radius: 20px;
+      padding: 28px 18px;
+      box-shadow: 0 10px 30px rgba(217, 119, 6, 0.25);
+    }
+
+    .cert-title {
+      font-size: 1.9rem;
+      color: #b45309;
+      margin: 0;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .cert-name-input {
+      font-size: 1.4rem;
+      font-weight: bold;
+      text-align: center;
+      border: none;
+      border-bottom: 3px solid #d97706;
+      background: transparent;
+      color: #1d3557;
+      margin: 14px 0;
+      padding: 4px 10px;
+      width: 85%;
+      max-width: 380px;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #certPrintArea, #certPrintArea * { visibility: visible; }
+      #certPrintArea { position: fixed; left: 0; top: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌟 Spotlight 3 (Стр. 6–8) • 20 Интерактивных Игр 🌟</h1>
+  <div class="top-bar">
+    <div class="badge">⭐ Звёзды: <span id="starCount">0</span> / 300</div>
+    <div class="progress-wrap" title="Прогресс до сертификата (300 звёзд)">
+      <div class="progress-fill" id="starProgress"></div>
+    </div>
+    <button class="btn-small" id="musicBtn" onclick="toggleMusic()">🎵 Музыка: ВЫКЛ</button>
+    <button class="btn-small" onclick="resetAll()">🔄 Сброс</button>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" onclick="switchTab('lessons', this)">🎮 20 Игр и Уроков</button>
+  <button class="tab-btn" onclick="switchTab('cheatsheet', this)">📖 Озвученная шпаргалка</button>
+  <button class="tab-btn" onclick="switchTab('rewards', this)">🎁 Подарок и Сертификат</button>
+</nav>
+
+<div class="container">
+  <!-- ВКЛАДКА 1: 20 ИГР -->
+  <div id="tab-lessons" class="section active">
+    <div id="lessonsListView">
+      <div class="games-grid" id="gamesGrid"></div>
+    </div>
+    <div id="activeGameView" style="display:none;">
+      <div class="active-game-box">
+        <div class="game-header">
+          <button class="btn-small" onclick="closeGame()">⬅ Назад ко всем играм</button>
+          <strong id="activeGameTitle">Игра</strong>
+          <span class="badge" style="background:#e0f2fe;color:#0369a1;" id="questionCounter">Задание 1 / 3</span>
+        </div>
+        <div id="gameContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ВКЛАДКА 2: ОЗВУЧЕННАЯ ШПАРГАЛКА -->
+  <div id="tab-cheatsheet" class="section">
+    <div class="reward-panel" style="margin-bottom:16px;">
+      <h2 style="margin:0 0 8px;">📖 Озвученная шпаргалка на русском языке (Стр. 6–8)</h2>
+      <p style="margin:0 0 12px;">Нажимай на кнопку <b>🔊</b> рядом с любой фразой, чтобы услышать правильное английское произношение и перевод на русский язык!</p>
+      <button class="play-btn" style="max-width:340px;" onclick="speakAllCheatsheet()">▶ Прослушать всю шпаргалку подряд</button>
+    </div>
+    <div id="cheatContainer"></div>
+  </div>
+
+  <!-- ВКЛАДКА 3: ПОДАРОК И СЕРТИФИКАТ -->
+  <div id="tab-rewards" class="section">
+    <div class="reward-panel">
+      <h2 style="margin-top:0;">🎁 Сундук с подарками и Сертификат отличника</h2>
+      <p id="rewardStatusText">Набери <strong>300 звёзд</strong> (пройди все 20 игр), чтобы открыть сундук с подарками и получить именной сертификат!</p>
+      <div class="gift-box" id="giftBox" onclick="openGift()">🔒🎁</div>
+      <div id="giftUnlockedArea" style="display:none;">
+        <h3 style="color:#059669;">🎉 Ура! Порог 300 звёзд пройден! Твой подарок открыт:</h3>
+        <div class="stickers-row">
+          <div class="sticker">☀️ Знаток погоды</div>
+          <div class="sticker">🐶 Друг щенка Дэнни</div>
+          <div class="sticker">🕵️ Супер-сыщик I Spy</div>
+          <div class="sticker">🔤 Мастер алфавита</div>
+          <div class="sticker">🏆 Чемпион Spotlight 3</div>
+        </div>
+      </div>
+
+      <div id="certArea" style="display:none;">
+        <div class="certificate" id="certPrintArea">
+          <div style="font-size:2.2rem;">🏅⭐🏅</div>
+          <h2 class="cert-title">Сертификат</h2>
+          <p style="font-size:1.1rem;margin:10px 0 4px;">Настоящим награждается</p>
+          <input type="text" class="cert-name-input" placeholder="Впиши имя и фамилию ученика" />
+          <p style="font-size:1.05rem;line-height:1.5;">
+            за успешное прохождение <strong>20 интерактивных игр</strong><br>
+            по учебнику <strong>Spotlight 3 (Starter Unit, стр. 6–8)</strong><br>
+            и достижение порога в <strong><span id="certStars">300</span> звёзд</strong>!
+          </p>
+          <p style="font-weight:bold;color:#b45309;margin-bottom:0;">🌟 Отличный результат! Так держать! 🌟</p>
+        </div>
+        <button class="play-btn" style="max-width:280px;margin-top:16px;" onclick="window.print()">🖨️ Распечатать / Сохранить PDF</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const cheatsheetSections = [
+  {
+    title: "🏖️ Страница 6 • Holidays Photos (Фотографии с каникул)",
+    items: [
+      { en: "Holidays photos", tr: "[ˈhɒlɪdeɪz ˈfəʊtəʊz]", ru: "Фотографии с каникул" },
+      { en: "in the country", tr: "[ɪn ðə ˈkʌntri]", ru: "за городом, в деревне" },
+      { en: "It's a sunny day!", tr: "[ɪts ə ˈsʌni deɪ]", ru: "Сегодня солнечный день!" },
+      { en: "She's with her dog, Danny.", tr: "[ʃiːz wɪð hɜː dɒɡ ˈdæni]", ru: "Она со своей собакой Дэнни." },
+      { en: "He is at camp.", tr: "[hiː ɪz æt kæmp]", ru: "Он в лагере." },
+      { en: "It's raining!", tr: "[ɪts ˈreɪnɪŋ]", ru: "Идёт дождь!" },
+      { en: "at the seaside", tr: "[æt ðə ˈsiːsaɪd]", ru: "на побережье (на море)" },
+      { en: "It's a very hot day.", tr: "[ɪts ə ˈveri hɒt deɪ]", ru: "Очень жаркий день." },
+      { en: "We're all having lots of fun!", tr: "[wɪər ɔːl ˈhævɪŋ lɒts əv fʌn]", ru: "Мы все отлично проводим время!" },
+      { en: "I love holidays!", tr: "[aɪ lʌv ˈhɒlɪdeɪz]", ru: "Я люблю каникулы!" },
+      { en: "windy / cold", tr: "[ˈwɪndi / kəʊld]", ru: "ветрено / холодно" }
+    ]
+  },
+  {
+    title: "📝 Страница 7 • Анкета и диалог Chit-Chat",
+    items: [
+      { en: "Name / Family Name", tr: "[neɪm / ˈfæmɪli neɪm]", ru: "Имя / Фамилия" },
+      { en: "Age / Country", tr: "[eɪdʒ / ˈkʌntri]", ru: "Возраст / Страна" },
+      { en: "City / Town / Village", tr: "[ˈsɪti / taʊn / ˈvɪlɪdʒ]", ru: "Большой город / Городок / Деревня" },
+      { en: "Hobby: dancing", tr: "[ˈhɒbi: ˈdɑːnsɪŋ]", ru: "Хобби: танцы" },
+      { en: "I'm from Russia. I live in Omsk.", tr: "[aɪm frɒm ˈrʌʃə. aɪ lɪv ɪn ɒmsk]", ru: "Я из России. Я живу в Омске." },
+      { en: "And what about you?", tr: "[ænd wɒt əˈbaʊt juː]", ru: "А как насчёт тебя?" },
+      { en: "What's your name?", tr: "[wɒts jɔː neɪm]", ru: "Как тебя зовут?" },
+      { en: "My name's Maria Belova.", tr: "[maɪ neɪmz məˈriːə bɪˈləʊvə]", ru: "Меня зовут Мария Белова." },
+      { en: "Sorry? Can you spell that, please?", tr: "[ˈsɒri? kæn juː spel ðæt pliːz]", ru: "Извини? Можешь произнести по буквам, пожалуйста?" },
+      { en: "What's your phone number?", tr: "[wɒts jɔː fəʊn ˈnʌmbə]", ru: "Какой у тебя номер телефона?" },
+      { en: "How old are you, Maria? — I'm 10.", tr: "[haʊ əʊld ɑː juː? — aɪm ten]", ru: "Сколько тебе лет, Мария? — Мне 10." }
+    ]
+  },
+  {
+    title: "🕵️ Страница 8 • Игра «I spy with my little eye...»",
+    items: [
+      { en: "I spy with my little eye...", tr: "[aɪ spaɪ wɪð maɪ ˈlɪtl aɪ]", ru: "Я вижу своим маленьким глазком..." },
+      { en: "something beginning with c.", tr: "[ˈsʌmθɪŋ bɪˈɡɪnɪŋ wɪð siː]", ru: "что-то начинающееся на букву c." },
+      { en: "Chair! / Computer!", tr: "[tʃeə / kəmˈpjuːtə]", ru: "Стул! / Компьютер!" },
+      { en: "Bed / Banana", tr: "[bed / bəˈnɑːnə]", ru: "Кровать / Банан" },
+      { en: "Dog / Shoe", tr: "[dɒɡ / ʃuː]", ru: "Собака / Туфля" },
+      { en: "Umbrella / Window / Mirror", tr: "[ʌmˈbrelə / ˈwɪndəʊ / ˈmɪrə]", ru: "Зонт / Окно / Зеркало" },
+      { en: "Jeans / T-shirt / Jacket / Hat", tr: "[dʒiːnz / ˈtiːʃɜːt / ˈdʒækɪt / hæt]", ru: "Джинсы / Футболка / Куртка / Шляпа" },
+      { en: "Ice cream / Orange / Flowers", tr: "[ˈaɪs kriːm / ˈɒrɪndʒ / ˈflaʊəz]", ru: "Мороженое / Апельсин / Цветы" },
+      { en: "Lamp / Radio / Glass", tr: "[læmp / ˈreɪdiəʊ / ɡlɑːs]", ru: "Лампа / Радио / Стакан" }
+    ]
+  }
+];
+
+const lessons = [
+  { id: 1, tag: "Стр. 6 • Упр. 1", title: "Игра 1: Слова о погоде", desc: "Выбери правильный перевод слов со стр. 6", stars: 15,
+    questions: [
+      { q: "Как переводится слово «sunny»?", speak: "sunny", opts: ["Солнечно ☀️", "Ветрено 💨", "Холодно ❄️"], ans: 0 },
+      { q: "Как переводится слово «windy»?", speak: "windy", opts: ["Жарко 🔥", "Ветрено 💨", "Дождливо 🌧️"], ans: 1 },
+      { q: "Как переводится слово «raining»?", speak: "raining", opts: ["Солнечно ☀️", "Идёт дождь 🌧️", "Холодно ❄️"], ans: 1 },
+      { q: "Как переводится слово «hot» / «cold»?", speak: "hot and cold", opts: ["Жарко / Холодно", "Ветрено / Солнечно", "Весело / Грустно"], ans: 0 }
+    ]
+  },
+  { id: 2, tag: "Стр. 6 • Упр. 1 (Фото 1)", title: "Игра 2: Нэнни Шайн и Дэнни", desc: "Выбери правильное слово в первом тексте", stars: 15,
+    questions: [
+      { q: "This is Nanny Shine on holiday in the ___ (за городом).", speak: "This is Nanny Shine on holiday in the country", opts: ["country", "seaside", "camp"], ans: 0 },
+      { q: "Выбери правильное слово (1): It's a 1) sunny/windy day!", speak: "It's a sunny day", opts: ["sunny", "windy", "cold"], ans: 0 },
+      { q: "She's with her ___, Danny. (Кто рядом с Нэнни на фото?)", speak: "She's with her dog, Danny", opts: ["dog (собака)", "cat (кошка)", "horse (лошадь)"], ans: 0 }
+    ]
+  },
+  { id: 3, tag: "Стр. 6 • Упр. 1 (Фото 2)", title: "Игра 3: Ларри в лагере", desc: "Выбери правильное слово во втором тексте", stars: 15,
+    questions: [
+      { q: "This is Larry on holiday. He is at ___ (в лагере).", speak: "He is at camp", opts: ["camp", "country", "seaside"], ans: 0 },
+      { q: "Выбери правильное слово (2): It's 2) hot/raining!", speak: "It's raining", opts: ["raining", "hot", "sunny"], ans: 0 },
+      { q: "Где сидит Ларри на второй картинке, пока идёт дождь?", speak: "at camp", opts: ["В палатке в лагере", "На пляже у моря", "На лугу с собакой"], ans: 0 }
+    ]
+  },
+  { id: 4, tag: "Стр. 6 • Упр. 1 (Фото 3)", title: "Игра 4: Лулу на море", desc: "Выбери правильное слово в третьем тексте", stars: 15,
+    questions: [
+      { q: "This is me on holiday at the ___ (на побережье).", speak: "This is me on holiday at the seaside", opts: ["seaside", "camp", "country"], ans: 0 },
+      { q: "Выбери правильное слово (3): It's a very 3) hot/cold day!", speak: "It's a very hot day", opts: ["hot", "cold", "windy"], ans: 0 },
+      { q: "We're all having lots of ___! I love holidays!", speak: "We're all having lots of fun", opts: ["fun", "sun", "rain"], ans: 0 }
+    ]
+  },
+  { id: 5, tag: "Стр. 6 • Упр. 2–3", title: "Игра 5: Предложения о погоде", desc: "Выпиши и переведи фразы о погоде со стр. 6", stars: 15,
+    questions: [
+      { q: "Какое предложение о погоде есть в тексте про Нэнни?", speak: "It's a sunny day", opts: ["It's a sunny day!", "It's a cold day!", "It's snowing!"], ans: 0 },
+      { q: "Какое предложение о погоде есть в тексте про Ларри?", speak: "It's raining", opts: ["It's raining!", "It's windy!", "It's sunny!"], ans: 0 },
+      { q: "Какое предложение о погоде есть в тексте про Лулу?", speak: "It's a very hot day", opts: ["It's a very hot day.", "It's a very cold day.", "It's raining."], ans: 0 }
+    ]
+  },
+  { id: 6, tag: "Стр. 7 • Упр. 4", title: "Игра 6: Анкета Лены Беловой", desc: "Ответь на вопросы по тексту Лены на стр. 7", stars: 15,
+    questions: [
+      { q: "I'm Lena Belova. Какая фамилия (Family Name) у Лены?", speak: "I'm Lena Belova", opts: ["Belova", "Lena", "Omsk"], ans: 0 },
+      { q: "I'm 8. Какой возраст (Age) у Лены?", speak: "I'm eight", opts: ["8", "10", "9"], ans: 0 },
+      { q: "I'm from Russia. I live in ___. (В каком городе живёт Лена?)", speak: "I live in Omsk", opts: ["Omsk", "Moscow", "London"], ans: 0 },
+      { q: "I like ___. (Какое хобби вписано в таблицу у Лены?)", speak: "I like dancing", opts: ["dancing (танцы)", "singing (пение)", "swimming (плавание)"], ans: 0 }
+    ]
+  },
+  { id: 7, tag: "Стр. 7 • Упр. 4", title: "Игра 7: Слова из анкеты", desc: "Переведи все графы анкеты на стр. 7", stars: 15,
+    questions: [
+      { q: "Переведи графу «Name»:", speak: "Name", opts: ["Имя", "Фамилия", "Страна"], ans: 0 },
+      { q: "Переведи графу «Family Name»:", speak: "Family Name", opts: ["Фамилия", "Имя", "Возраст"], ans: 0 },
+      { q: "Переведи графу «Age» и «Country»:", speak: "Age and Country", opts: ["Возраст и Страна", "Город и Хобби", "Имя и Телефон"], ans: 0 },
+      { q: "Переведи «City / Town / Village»:", speak: "City, Town, Village", opts: ["Большой город / Городок / Деревня", "Улица / Дом / Квартира", "Страна / Столица / Район"], ans: 0 }
+    ]
+  },
+  { id: 8, tag: "Стр. 7 • Упр. 5", title: "Игра 8: Диалог Chit-Chat", desc: "Восстанови реплики диалога с Марией Беловой", stars: 15,
+    questions: [
+      { q: "A: What's your name? — B: ___", speak: "My name's Maria Belova", opts: ["My name's Maria Belova.", "I'm 10.", "It's 567 789 091."], ans: 0 },
+      { q: "A: Sorry? Can you spell that, please? — B: ___", speak: "Yes. It's B E L O V A", opts: ["Yes. It's B-E-L-O-V-A.", "I'm from Russia.", "I like dancing."], ans: 0 },
+      { q: "A: What's your phone number? — B: ___", speak: "It's five six seven, seven eight nine, oh nine one", opts: ["It's 567 789 091.", "My name's Maria.", "I'm 8."], ans: 0 },
+      { q: "A: How old are you, Maria? — B: ___", speak: "I'm ten", opts: ["I'm 10.", "I live in Omsk.", "Yes, please."], ans: 0 }
+    ]
+  },
+  { id: 9, tag: "Стр. 7 • Упр. 5", title: "Игра 9: Спеллинг (по буквам)", desc: "Напиши слово по буквам как в диалоге", stars: 15, type: "input",
+    questions: [
+      { q: "Напиши английскими буквами фамилию: B - E - L - O - V - A", speak: "B E L O V A", answer: "BELOVA" },
+      { q: "Напиши английскими буквами имя: M - A - R - I - A", speak: "M A R I A", answer: "MARIA" },
+      { q: "Напиши английскими буквами город: O - M - S - K", speak: "O M S K", answer: "OMSK" }
+    ]
+  },
+  { id: 10, tag: "Стр. 7 • Цифры", title: "Игра 10: Номер телефона Марии", desc: "Прослушай и угадай цифры 567 789 091", stars: 15,
+    questions: [
+      { q: "Первые три цифры номера (567):", speak: "five six seven", opts: ["five, six, seven", "one, two, three", "seven, eight, nine"], ans: 0 },
+      { q: "Средние три цифры номера (789):", speak: "seven eight nine", opts: ["seven, eight, nine", "four, five, six", "zero, nine, one"], ans: 0 },
+      { q: "Последние три цифры номера (091):", speak: "oh nine one", opts: ["oh, nine, one", "ten, nine, eight", "two, three, four"], ans: 0 }
+    ]
+  },
+  { id: 11, tag: "Стр. 8 • Упр. 6", title: "Игра 11: Правила игры I Spy", desc: "Пойми диалог учителя и ученика на стр. 8", stars: 15,
+    questions: [
+      { q: "Как переводится «I spy with my little eye...»?", speak: "I spy with my little eye", opts: ["Я вижу своим маленьким глазком...", "Я закрываю глаза...", "Я иду спать..."], ans: 0 },
+      { q: "Как переводится «something beginning with c»?", speak: "something beginning with c", opts: ["что-то начинающееся на букву c", "что-то синего цвета", "что-то под столом"], ans: 0 },
+      { q: "Что ответил ученик на стр. 8 (Student: ___!)?", speak: "Chair", opts: ["Chair! (Стул!)", "Table! (Стол!)", "Bed! (Кровать!)"], ans: 0 }
+    ]
+  },
+  { id: 12, tag: "Стр. 8 • Картинка", title: "Игра 12: I Spy — Буква C", desc: "Найди предметы на букву C в комнате на стр. 8", stars: 15,
+    questions: [
+      { q: "Стоит у письменного стола (начинается на C):", speak: "Chair", opts: ["Chair (стул)", "Bed (кровать)", "Lamp (лампа)"], ans: 0 },
+      { q: "Стоит на письменном столе (начинается на C):", speak: "Computer", opts: ["Computer (компьютер)", "Radio (радио)", "Banana (банан)"], ans: 0 },
+      { q: "Как пишется слово «стул» по-английски?", speak: "Chair", opts: ["chair", "cheir", "char"], ans: 0 }
+    ]
+  },
+  { id: 13, tag: "Стр. 8 • Картинка", title: "Игра 13: I Spy — Буква B", desc: "Найди предметы на букву B в комнате на стр. 8", stars: 15,
+    questions: [
+      { q: "Большая жёлтая в центре комнаты (буква B):", speak: "Bed", opts: ["Bed (кровать)", "Window (окно)", "Mirror (зеркало)"], ans: 0 },
+      { q: "Жёлтый фрукт на тумбочке справа (буква B):", speak: "Banana", opts: ["Banana (банан)", "Orange (апельсин)", "Apple (яблоко)"], ans: 0 },
+      { q: "Как пишется слово «банан» по-английски?", speak: "Banana", opts: ["banana", "bonana", "banan"], ans: 0 }
+    ]
+  },
+  { id: 14, tag: "Стр. 8 • Картинка", title: "Игра 14: Одежда на кровати", desc: "Назови всю одежду с картинки на стр. 8", stars: 15,
+    questions: [
+      { q: "Синие штаны на кровати (буква J):", speak: "Jeans", opts: ["Jeans (джинсы)", "Jacket (куртка)", "Hat (шляпа)"], ans: 0 },
+      { q: "Красная футболка на кровати (буква T):", speak: "T-shirt", opts: ["T-shirt (футболка)", "Shoes (туфли)", "Socks (носки)"], ans: 0 },
+      { q: "Розовая куртка/кофта на кровати (буква J):", speak: "Jacket", opts: ["Jacket (куртка)", "Jeans (джинсы)", "Skirt (юбка)"], ans: 0 },
+      { q: "Жёлтая шляпа на кровати (буква H):", speak: "Hat", opts: ["Hat (шляпа)", "Cap (кепка)", "Bag (сумка)"], ans: 0 }
+    ]
+  },
+  { id: 15, tag: "Стр. 8 • Картинка", title: "Игра 15: Собака, зонт и еда", desc: "Найди предметы на буквы D, U, I, O", stars: 15,
+    questions: [
+      { q: "Кто держит туфлю в зубах (буква D)?", speak: "Dog", opts: ["Dog (собака)", "Cat (кошка)", "Mouse (мышь)"], ans: 0 },
+      { q: "Что стоит у двери в углу (буква U)?", speak: "Umbrella", opts: ["Umbrella (зонт)", "Lamp (лампа)", "Radio (радио)"], ans: 0 },
+      { q: "Что лежит в креманке на тумбочке (буква I)?", speak: "Ice cream", opts: ["Ice cream (мороженое)", "Banana (банан)", "Orange (апельсин)"], ans: 0 },
+      { q: "Круглый оранжевый фрукт рядом с вазой (буква O):", speak: "Orange", opts: ["Orange (апельсин)", "Apple (яблоко)", "Lemon (лимон)"], ans: 0 }
+    ]
+  },
+  { id: 16, tag: "Стр. 8 • Картинка", title: "Игра 16: Комната и мебель", desc: "Предметы на буквы F, L, W, R, M", stars: 15,
+    questions: [
+      { q: "Стоят в вазе на тумбочке справа (буква F):", speak: "Flowers", opts: ["Flowers (цветы)", "Books (книги)", "Apples (яблоки)"], ans: 0 },
+      { q: "Стоит на тумбочке слева от кровати (буква L):", speak: "Lamp", opts: ["Lamp (лампа)", "Chair (стул)", "Bed (кровать)"], ans: 0 },
+      { q: "В стене над письменным столом (буква W):", speak: "Window", opts: ["Window (окно)", "Door (дверь)", "Mirror (зеркало)"], ans: 0 },
+      { q: "Висит на стене справа над тумбочкой (буква M):", speak: "Mirror", opts: ["Mirror (зеркало)", "Window (окно)", "Picture (картина)"], ans: 0 }
+    ]
+  },
+  { id: 17, tag: "Стр. 8 • Буквы", title: "Игра 17: Первая буква слова", desc: "Угадай предмет по первой букве", stars: 15,
+    questions: [
+      { q: "I spy with my little eye something beginning with R:", speak: "Radio", opts: ["Radio (радио)", "Lamp (лампа)", "Bed (кровать)"], ans: 0 },
+      { q: "I spy with my little eye something beginning with G (на тумбочке):", speak: "Glass", opts: ["Glass (стакан)", "Chair (стул)", "Hat (шляпа)"], ans: 0 },
+      { q: "I spy with my little eye something beginning with S (в зубах у собаки):", speak: "Shoe", opts: ["Shoe (туфля)", "Banana (банан)", "Umbrella (зонт)"], ans: 0 }
+    ]
+  },
+  { id: 18, tag: "Стр. 6–8 • Аудирование", title: "Игра 18: Угадай на слух", desc: "Нажми на кнопку звука и выбери перевод", stars: 15,
+    questions: [
+      { q: "Прослушай слово и выбери перевод:", speak: "seaside", opts: ["Побережье", "Деревня", "Лагерь"], ans: 0 },
+      { q: "Прослушай слово и выбери перевод:", speak: "umbrella", opts: ["Зонт", "Шляпа", "Зеркало"], ans: 0 },
+      { q: "Прослушай слово и выбери перевод:", speak: "dancing", opts: ["Танцы", "Пение", "Чтение"], ans: 0 }
+    ]
+  },
+  { id: 19, tag: "Стр. 6–8 • Письмо", title: "Игра 19: Напиши слово сам", desc: "Впиши короткие английские слова со стр. 6–8", stars: 15, type: "input",
+    questions: [
+      { q: "Напиши по-английски «собака» (3 буквы):", speak: "dog", answer: "DOG" },
+      { q: "Напиши по-английски «кровать» (3 буквы):", speak: "bed", answer: "BED" },
+      { q: "Напиши по-английски «жарко» (3 буквы):", speak: "hot", answer: "HOT" }
+    ]
+  },
+  { id: 20, tag: "Стр. 6–8 • Финал", title: "Игра 20: Большой финал!", desc: "Финальная проверка по страницам 6, 7 и 8", stars: 15,
+    questions: [
+      { q: "Где отдыхает Нэнни Шайн на стр. 6 (in the ___)?", speak: "in the country", opts: ["country (за городом)", "mountains (в горах)", "city (в городе)"], ans: 0 },
+      { q: "Какая погода у Ларри в лагере на стр. 6?", speak: "It's raining", opts: ["It's raining!", "It's sunny!", "It's snowing!"], ans: 0 },
+      { q: "В каком городе живёт Лена Белова на стр. 7?", speak: "Omsk", opts: ["Omsk", "Moscow", "London"], ans: 0 },
+      { q: "Как переводится «I spy with my little eye...» на стр. 8?", speak: "I spy with my little eye", opts: ["Я вижу своим маленьким глазком...", "Как тебя зовут?", "Мы отлично проводим время!"], ans: 0 }
+    ]
+  }
+];
+
+let stars = parseInt(localStorage.getItem('sp3_p68_20_stars') || '0', 10);
+let completedLessons = JSON.parse(localStorage.getItem('sp3_p68_20_done') || '[]');
+let currentLesson = null;
+let currentQIndex = 0;
+
+let audioCtx = null;
+let musicPlaying = false;
+let musicTimer = null;
+
+function initAudio() {
+  if (!audioCtx) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (AudioContextClass) audioCtx = new AudioContextClass();
+  }
+}
+
+function playTone(freq, duration, type = 'sine', vol = 0.1) {
+  initAudio();
+  if (!audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + duration);
+}
+
+function playSuccessSound() {
+  playTone(523.25, 0.12, 'triangle', 0.14);
+  setTimeout(() => playTone(659.25, 0.12, 'triangle', 0.14), 110);
+  setTimeout(() => playTone(783.99, 0.25, 'triangle', 0.14), 220);
+}
+
+function playWrongSound() {
+  playTone(220, 0.2, 'sawtooth', 0.09);
+  setTimeout(() => playTone(180, 0.25, 'sawtooth', 0.09), 180);
+}
+
+function toggleMusic() {
+  const btn = document.getElementById('musicBtn');
+  if (musicPlaying) {
+    musicPlaying = false;
+    clearInterval(musicTimer);
+    btn.textContent = "🎵 Музыка: ВЫКЛ";
+  } else {
+    musicPlaying = true;
+    btn.textContent = "🎵 Музыка: ВКЛ";
+    const melody = [523.25, 587.33, 659.25, 523.25, 659.25, 698.46, 783.99, 659.25];
+    let step = 0;
+    musicTimer = setInterval(() => {
+      if (!musicPlaying) return;
+      playTone(melody[step % melody.length], 0.22, 'sine', 0.035);
+      step++;
+    }, 380);
+  }
+}
+
+function speakText(text, lang = 'en-US') {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = lang;
+  utter.rate = 0.9;
+  window.speechSynthesis.speak(utter);
+}
+
+function speakBilingual(en, ru) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u1 = new SpeechSynthesisUtterance(en);
+  u1.lang = 'en-US';
+  u1.rate = 0.88;
+  const u2 = new SpeechSynthesisUtterance(ru);
+  u2.lang = 'ru-RU';
+  u2.rate = 0.95;
+  window.speechSynthesis.speak(u1);
+  window.speechSynthesis.speak(u2);
+}
+
+function speakAllCheatsheet() {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  cheatsheetSections.forEach(sec => {
+    sec.items.forEach(item => {
+      const u1 = new SpeechSynthesisUtterance(item.en);
+      u1.lang = 'en-US';
+      u1.rate = 0.9;
+      const u2 = new SpeechSynthesisUtterance(item.ru);
+      u2.lang = 'ru-RU';
+      u2.rate = 1.0;
+      window.speechSynthesis.speak(u1);
+      window.speechSynthesis.speak(u2);
+    });
+  });
+}
+
+function updateHeader() {
+  document.getElementById('starCount').textContent = stars;
+  const pct = Math.min(100, Math.round((stars / 300) * 100));
+  document.getElementById('starProgress').style.width = pct + '%';
+
+  const giftBox = document.getElementById('giftBox');
+  const statusText = document.getElementById('rewardStatusText');
+  if (stars >= 300) {
+    giftBox.textContent = "🎁✨";
+    statusText.innerHTML = "Поздравляем! Порог <strong>300 звёзд</strong> пройден! Нажми на подарок ниже, чтобы открыть его!";
+    document.getElementById('certArea').style.display = 'block';
+    document.getElementById('certStars').textContent = stars;
+  } else {
+    giftBox.textContent = "🔒🎁";
+    statusText.innerHTML = `У тебя сейчас <strong>${stars} звёзд</strong>. Набери <strong>300 звёзд</strong> (осталось ${300 - stars}), чтобы открыть подарок и сертификат!`;
+  }
+}
+
+function renderLessonsGrid() {
+  const grid = document.getElementById('gamesGrid');
+  grid.innerHTML = '';
+  lessons.forEach(lesson => {
+    const isDone = completedLessons.includes(lesson.id);
+    const card = document.createElement('div');
+    card.className = 'game-card' + (isDone ? ' completed' : '');
+    card.innerHTML = `
+      <div>
+        <span class="game-tag">${lesson.tag} • +${lesson.stars} ⭐</span>
+        <h3>${isDone ? '✅ ' : ''}${lesson.title}</h3>
+        <p>${lesson.desc}</p>
+      </div>
+      <button class="play-btn" onclick="startLesson(${lesson.id})">${isDone ? 'Играть ещё раз' : 'Начать игру ▶'}</button>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function renderCheatsheet() {
+  const container = document.getElementById('cheatContainer');
+  container.innerHTML = '';
+  cheatsheetSections.forEach(sec => {
+    const h = document.createElement('div');
+    h.className = 'cheat-section-title';
+    h.textContent = sec.title;
+    container.appendChild(h);
+
+    const grid = document.createElement('div');
+    grid.className = 'cheat-grid';
+    sec.items.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'cheat-card';
+      const safeEn = item.en.replace(/'/g, "\'");
+      const safeRu = item.ru.replace(/'/g, "\'");
+      card.innerHTML = `
+        <div>
+          <div class="cheat-en">${item.en}</div>
+          <div class="cheat-tr">${item.tr}</div>
+          <div class="cheat-ru">${item.ru}</div>
+        </div>
+        <button class="audio-btn" onclick="speakBilingual('${safeEn}', '${safeRu}')">🔊</button>
+      `;
+      grid.appendChild(card);
+    });
+    container.appendChild(grid);
+  });
+}
+
+function switchTab(tabName, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tabName).classList.add('active');
+  btn.classList.add('active');
+  if (tabName === 'lessons') closeGame();
+}
+
+function startLesson(id) {
+  currentLesson = lessons.find(l => l.id === id);
+  currentQIndex = 0;
+  document.getElementById('lessonsListView').style.display = 'none';
+  document.getElementById('activeGameView').style.display = 'block';
+  document.getElementById('activeGameTitle').textContent = currentLesson.title;
+  renderQuestion();
+}
+
+function closeGame() {
+  document.getElementById('activeGameView').style.display = 'none';
+  document.getElementById('lessonsListView').style.display = 'block';
+  renderLessonsGrid();
+}
+
+function renderQuestion() {
+  const qObj = currentLesson.questions[currentQIndex];
+  document.getElementById('questionCounter').textContent = `Задание ${currentQIndex + 1} / ${currentLesson.questions.length}`;
+  const box = document.getElementById('gameContent');
+  const safeSpeak = qObj.speak.replace(/'/g, "\'");
+
+  let html = `
+    <div class="question-box">
+      <button class="audio-btn" onclick="speakText('${safeSpeak}')">🔊 Прослушать фразу</button>
+      <div class="question-text">${qObj.q}</div>
+    </div>
+  `;
+
+  if (currentLesson.type === 'input') {
+    html += `
+      <div class="input-area">
+        <input type="text" class="text-input" id="userTextAnswer" placeholder="Впиши ответ английскими буквами..." />
+        <button class="play-btn" style="max-width:250px;" onclick="checkInputAnswer()">Проверить ответ ✔</button>
+        <div id="feedbackMsg" style="font-weight:bold; font-size:1.1rem;"></div>
+      </div>
+    `;
+  } else {
+    html += `<div class="options-grid">`;
+    qObj.opts.forEach((opt, idx) => {
+      html += `<button class="option-btn" onclick="checkOptionAnswer(${idx}, this)">${opt}</button>`;
+    });
+    html += `</div>`;
+  }
+
+  box.innerHTML = html;
+  speakText(qObj.speak);
+}
+
+function checkOptionAnswer(idx, btn) {
+  const qObj = currentLesson.questions[currentQIndex];
+  const allBtns = document.querySelectorAll('.option-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  if (idx === qObj.ans) {
+    btn.classList.add('correct');
+    playSuccessSound();
+    setTimeout(nextStep, 850);
+  } else {
+    btn.classList.add('wrong');
+    allBtns[qObj.ans].classList.add('correct');
+    playWrongSound();
+    setTimeout(nextStep, 1400);
+  }
+}
+
+function checkInputAnswer() {
+  const qObj = currentLesson.questions[currentQIndex];
+  const val = document.getElementById('userTextAnswer').value.trim().toUpperCase();
+  const fb = document.getElementById('feedbackMsg');
+  if (val === qObj.answer) {
+    fb.style.color = '#059669';
+    fb.textContent = '✅ Отлично! Всё верно!';
+    playSuccessSound();
+    setTimeout(nextStep, 900);
+  } else {
+    fb.style.color = '#ef476f';
+    fb.textContent = `❌ Почти! Правильно: ${qObj.answer}`;
+    playWrongSound();
+    setTimeout(nextStep, 1500);
+  }
+}
+
+function nextStep() {
+  currentQIndex++;
+  if (currentQIndex < currentLesson.questions.length) {
+    renderQuestion();
+  } else {
+    finishLesson();
+  }
+}
+
+function finishLesson() {
+  playSuccessSound();
+  stars += currentLesson.stars;
+  if (!completedLessons.includes(currentLesson.id)) {
+    completedLessons.push(currentLesson.id);
+  }
+  localStorage.setItem('sp3_p68_20_stars', stars);
+  localStorage.setItem('sp3_p68_20_done', JSON.stringify(completedLessons));
+  updateHeader();
+
+  document.getElementById('gameContent').innerHTML = `
+    <div style="text-align:center; padding:20px;">
+      <div style="font-size:3rem;">🎉⭐🎉</div>
+      <h2>Игра пройдена!</h2>
+      <p style="font-size:1.15rem;">Ты заработал(а) <strong>+${currentLesson.stars} звёзд</strong>!</p>
+      <p style="font-size:1.1rem;">Всего звёзд: <strong>${stars} / 300</strong></p>
+      <button class="play-btn" style="max-width:260px; margin-top:12px;" onclick="closeGame()">К следующим играм ➡</button>
+    </div>
+  `;
+}
+
+function openGift() {
+  if (stars < 300) {
+    playWrongSound();
+    alert(`Сундук пока закрыт! Набери 300 звёзд (у тебя сейчас ${stars}).`);
+    return;
+  }
+  playSuccessSound();
+  document.getElementById('giftBox').textContent = "🎊🎁🎊";
+  document.getElementById('giftUnlockedArea').style.display = 'block';
+  speakBilingual("Congratulations! You are a Spotlight champion!", "Поздравляем! Ты чемпион Спотлайт!");
+}
+
+function resetAll() {
+  if (confirm("Сбросить все звёзды и прогресс игр?")) {
+    stars = 0;
+    completedLessons = [];
+    localStorage.removeItem('sp3_p68_20_stars');
+    localStorage.removeItem('sp3_p68_20_done');
+    updateHeader();
+    renderLessonsGrid();
+  }
+}
+
+updateHeader();
+renderLessonsGrid();
+renderCheatsheet();
+</script>
+</body>
+</html>
